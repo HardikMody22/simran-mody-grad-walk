@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="description" content="Celebrate Simran’s graduation and join the watch page on Friday, December 11, 2026 at 10:45 AM CST. The YouTube livestream is scheduled for 11:00 AM CST.">
+  <meta name="theme-color" content="#231729">
+  <title>Simran’s Graduation · December 11, 2026</title>
+  <link rel="stylesheet" href="./assets/styles.css">
+  <script src="./assets/site.js" defer></script>
+</head>
+<body>
+  <div id="curtain-intro" class="curtain-intro" aria-hidden="true" hidden>
+    <div class="curtain-panel curtain-left"></div>
+    <div class="curtain-panel curtain-right"></div>
+
+  </div>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="cap" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5L2 9Zm4 2v5c3 3 9 3 12 0v-5m4-2v6"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="m9 5 11 7-11 7V5Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10"/></symbol>
+    <symbol id="camera" viewBox="0 0 24 24"><path d="M4 7h4l2-3h4l2 3h4a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="3"/></symbol>
+    <symbol id="sparkles" viewBox="0 0 24 24"><path d="M13 2c0 5-2.5 7.5-7 8 4.5.5 7 3 7 8 0-5 2.5-7.5 7-8-4.5-.5-7-3-7-8ZM5 14v7m-3.5-3.5h7M20 15v5m-2.5-2.5h5"/></symbol>
+  </svg>
+
+  <header class="masthead">
+    <div class="container nav">
+      <a class="wordmark" href="./"><span class="seal"><svg><use href="#cap"/></svg></span> Class of 2026</a>
+      <a class="nav-watch" href="#watch">Watch ceremony <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="page-title">
+      <div class="container hero-layout">
+        <div class="hero-copy">
+          <p class="school">The Chicago School <span aria-hidden="true">/</span> Dallas</p>
+          <h1 id="page-title">Simran’s<br><em>Graduation</em></h1>
+          <p class="intro">Join us from wherever you are to celebrate Simran and cheer her on as she takes the stage.</p>
+          <div class="schedule">
+            <p class="date">Friday, December 11, 2026</p>
+            <p class="time-row">Join us at <time datetime="2026-12-11T10:45:00-06:00">10:45 AM CST</time><span aria-hidden="true">·</span>YouTube starts at <time datetime="2026-12-11T11:00:00-06:00">11:00 AM CST</time></p>
+            <p id="local-time" class="local-time" hidden></p>
+          </div>
+          <a class="button button-cream" href="#watch"><svg aria-hidden="true"><use href="#play"/></svg> Watch the ceremony</a>
+        </div>
+        <div class="hero-photo" role="img" aria-label="A graduate in a cap and gown holding a diploma"></div>
+      </div>
+    </section>
+
+    <section id="watch" class="container watch-section" aria-labelledby="watch-title">
+      <div class="watch-header">
+        <h2 id="watch-title">Ceremony livestream</h2>
+        <a class="youtube-link" href="https://www.youtube.com/live/gNTSwR6qUDU?is=jGw58swTDZqY32UF" target="_blank" rel="noopener">Open on YouTube <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+
+      <div class="auditorium-room" role="group" aria-label="View from the auditorium">
+        <div class="player" aria-label="Ceremony stage and livestream">
+          <iframe id="ceremony-player" title="The Chicago School Dallas commencement livestream on YouTube" src="https://www.youtube.com/embed/gNTSwR6qUDU?enablejsapi=1&amp;playsinline=1" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen></iframe>
+        </div>
+        <p class="seat-message">We’re cheering for you, Simran.</p>
+      </div>
+
+      <p id="stream-status" class="stream-status" role="status" hidden></p>
+
+      <div id="ambient-player" class="ambient-player" aria-label="Auditorium music player">
+        <div class="ambient-symbol" aria-hidden="true">♫</div>
+        <div class="ambient-copy"><strong>While we wait</strong><span id="ambient-status" role="status">Soft music in the auditorium</span></div>
+        <button id="music-toggle" type="button" class="music-toggle" aria-pressed="false">Play music</button>
+        <audio id="ambient-audio" src="./assets/waiting-room.mp3" preload="none" loop></audio>
+      </div>
+
+      <div class="viewing-tools">
+        <div class="action-list">
+          <button id="screenshot" type="button" class="button button-outline" aria-describedby="screenshot-help">
+            <svg aria-hidden="true"><use href="#camera"/></svg> Save screenshot
+          </button>
+          <button id="celebrate" type="button" class="button button-plum">
+            <svg aria-hidden="true"><use href="#sparkles"/></svg> Throw confetti
+          </button>
+          <button id="stop-capture" type="button" class="text-button" hidden>Stop screen sharing</button>
+        </div>
+        <p id="screenshot-help" class="tool-help">Choose this tab when your browser asks. After that, each click saves a PNG.</p>
+        <p id="capture-status" role="status" class="status" hidden></p>
+        <p id="celebration-status" role="status" class="sr-only"></p>
+        <details id="device-help" class="device-help">
+          <summary>Device screenshot shortcuts</summary>
+          <ul>
+            <li><strong>iPhone:</strong> Side button + Volume Up. On models with a Home button, press Home + the Side or Top button.</li>
+            <li><strong>Android:</strong> Power + Volume Down on most phones.</li>
+            <li><strong>Mac:</strong> Shift + Command + 4, then select an area.</li>
+            <li><strong>Windows:</strong> Windows key + Shift + S, then select an area.</li>
+          </ul>
+        </details>
+        <noscript><p class="tool-help">Use the screenshot shortcut for your device. Enable JavaScript to use the celebration controls.</p></noscript>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container footer">
+    <span class="seal"><svg aria-hidden="true"><use href="#cap"/></svg></span>
+    <span>Congratulations, Simran!</span>
+  </footer>
+  <canvas id="confetti" aria-hidden="true" hidden></canvas>
+</body>
+</html>

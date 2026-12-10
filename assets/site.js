@@ -119,11 +119,38 @@ iframeApi.src = "https://www.youtube.com/iframe_api";
 iframeApi.async = true;
 document.head.append(iframeApi);
 
+const fullscreenButton = document.querySelector("#fullscreen");
+const player = document.querySelector(".player");
+fullscreenButton.addEventListener("click", async () => {
+  try {
+    if (player.requestFullscreen) {
+      await player.requestFullscreen();
+    } else if (player.webkitRequestFullscreen) {
+      player.webkitRequestFullscreen();
+    } else {
+      throw new Error("Full screen is unavailable here. Use the YouTube player’s full-screen control.");
+    }
+  } catch {
+    streamStatus.textContent = "Use the YouTube player’s full-screen control to expand the video.";
+    streamStatus.hidden = false;
+  }
+});
+
 const screenshotButton = document.querySelector("#screenshot");
 const stopButton = document.querySelector("#stop-capture");
 const screenshotHelp = document.querySelector("#screenshot-help");
 const deviceHelp = document.querySelector("#device-help");
 const captureStatus = document.querySelector("#capture-status");
+const mobileScreenshotTip = document.querySelector("#mobile-screenshot-tip");
+const isIPhone = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+  (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const isAndroid = /Android/.test(navigator.userAgent);
+const isPhoneOrTablet = isIPhone || isAndroid;
+if (isPhoneOrTablet) {
+  screenshotButton.setAttribute("aria-label", "How to screenshot");
+  screenshotButton.title = "How to screenshot";
+  screenshotHelp.textContent = "Tap for your phone’s screenshot shortcut.";
+}
 const media = navigator.mediaDevices;
 const captureHandle = typeof media?.setCaptureHandleConfig === "function"
   ? crypto.randomUUID()
@@ -207,6 +234,13 @@ async function startSharing() {
 }
 
 async function saveScreenshot() {
+  if (isPhoneOrTablet) {
+    mobileScreenshotTip.hidden = false;
+    mobileScreenshotTip.textContent = isIPhone
+      ? "iPhone: press the Side button and Volume Up together while Simran is on screen. If your iPhone has a Home button, press Home and the Side or Top button together."
+      : "Android: press Power and Volume Down together while Simran is on screen. On some phones, you can also use Screenshot in Quick Settings.";
+    return;
+  }
   if (!media?.getDisplayMedia) {
     deviceHelp.open = true;
     announceCapture("Use your device’s screenshot shortcut to capture the ceremony.");

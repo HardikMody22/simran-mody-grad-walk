@@ -22,6 +22,7 @@
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10"/></symbol>
     <symbol id="camera" viewBox="0 0 24 24"><path d="M4 7h4l2-3h4l2 3h4a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="3"/></symbol>
     <symbol id="sparkles" viewBox="0 0 24 24"><path d="M13 2c0 5-2.5 7.5-7 8 4.5.5 7 3 7 8 0-5 2.5-7.5 7-8-4.5-.5-7-3-7-8ZM5 14v7m-3.5-3.5h7M20 15v5m-2.5-2.5h5"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></symbol>
   </svg>
 
   <header class="masthead">
@@ -52,7 +53,10 @@
     <section id="watch" class="container watch-section" aria-labelledby="watch-title">
       <div class="watch-header">
         <h2 id="watch-title">Ceremony livestream</h2>
-        <a class="youtube-link" href="https://www.youtube.com/live/gNTSwR6qUDU?is=jGw58swTDZqY32UF" target="_blank" rel="noopener">Open on YouTube <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <div class="header-actions" aria-label="Ceremony actions">
+          <button id="screenshot" type="button" class="icon-action" aria-label="Save screenshot" title="Save screenshot" aria-describedby="screenshot-help"><svg aria-hidden="true"><use href="#camera"/></svg></button>
+          <button id="celebrate" type="button" class="icon-action icon-action-celebrate" aria-label="Throw confetti" title="Throw confetti"><svg aria-hidden="true"><use href="#sparkles"/></svg></button>
+        </div>
       </div>
 
       <div class="auditorium-room" role="group" aria-label="View from the auditorium">
@@ -64,25 +68,16 @@
 
       <p id="stream-status" class="stream-status" role="status" hidden></p>
 
-      <div id="ambient-player" class="ambient-player" aria-label="Auditorium music player">
-        <div class="ambient-symbol" aria-hidden="true">♫</div>
-        <div class="ambient-copy"><strong>While we wait</strong><span id="ambient-status" role="status">Soft music in the auditorium</span></div>
-        <button id="music-toggle" type="button" class="music-toggle" aria-pressed="false">Play music</button>
-        <audio id="ambient-audio" src="./assets/waiting-room.mp3" preload="none" loop></audio>
+      <div class="player-footer">
+        <a class="youtube-link" href="https://www.youtube.com/live/gNTSwR6qUDU?is=jGw58swTDZqY32UF" target="_blank" rel="noopener">Open on YouTube <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <button id="fullscreen" class="fullscreen-button" type="button"><svg aria-hidden="true"><use href="#expand"/></svg> Full screen</button>
       </div>
 
       <div class="viewing-tools">
-        <div class="action-list">
-          <button id="screenshot" type="button" class="button button-outline" aria-describedby="screenshot-help">
-            <svg aria-hidden="true"><use href="#camera"/></svg> Save screenshot
-          </button>
-          <button id="celebrate" type="button" class="button button-plum">
-            <svg aria-hidden="true"><use href="#sparkles"/></svg> Throw confetti
-          </button>
-          <button id="stop-capture" type="button" class="text-button" hidden>Stop screen sharing</button>
-        </div>
-        <p id="screenshot-help" class="tool-help">Choose this tab when your browser asks. After that, each click saves a PNG.</p>
+        <span id="screenshot-help" class="sr-only">On a computer, select this tab when the browser asks. On a phone, use the device’s screenshot buttons.</span>
+        <button id="stop-capture" type="button" class="text-button" hidden>Stop screen sharing</button>
         <p id="capture-status" role="status" class="status" hidden></p>
+        <p id="mobile-screenshot-tip" role="status" class="mobile-screenshot-tip" hidden></p>
         <p id="celebration-status" role="status" class="sr-only"></p>
         <details id="device-help" class="device-help">
           <summary>Device screenshot shortcuts</summary>
@@ -95,6 +90,14 @@
         </details>
         <noscript><p class="tool-help">Use the screenshot shortcut for your device. Enable JavaScript to use the celebration controls.</p></noscript>
       </div>
+
+      <div id="ambient-player" class="ambient-player" aria-label="Auditorium music player">
+        <div class="ambient-symbol" aria-hidden="true">♫</div>
+        <div class="ambient-copy"><strong>While we wait</strong><span id="ambient-status" role="status">Soft music in the auditorium</span></div>
+        <button id="music-toggle" type="button" class="music-toggle" aria-pressed="false">Play music</button>
+        <audio id="ambient-audio" src="./assets/waiting-room.mp3" preload="none" loop></audio>
+      </div>
+
     </section>
   </main>
 
